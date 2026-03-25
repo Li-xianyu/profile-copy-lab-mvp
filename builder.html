@@ -1,0 +1,259 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Copy Lab Builder - MVP</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-atmo" aria-hidden="true">
+    <span class="atmo-blob atmo-blob-a"></span>
+    <span class="atmo-blob atmo-blob-b"></span>
+    <span class="atmo-blob atmo-blob-c"></span>
+  </div>
+
+  <section id="builderView" class="builder-page" aria-label="自介生成工具">
+    <header class="builder-bar">
+      <a class="btn btn-ghost btn-small" href="./index.html">
+        <svg class="btn-icon" aria-hidden="true"><use href="#icon-house-door"></use></svg>
+        <span>返回首页</span>
+      </a>
+      <div class="builder-bar-copy">
+        <strong class="builder-bar-title">Profile Copy Lab</strong>
+      </div>
+    </header>
+
+    <main class="builder-main">
+      <nav id="stepTabs" class="step-tabs" aria-label="制作步骤">
+        <button type="button" class="step-tab" data-action="goto-step" data-step="0">固定信息</button>
+        <button type="button" class="step-tab" data-action="goto-step" data-step="1">标签选择</button>
+        <button type="button" class="step-tab" data-action="goto-step" data-step="2">生成结果</button>
+        <div id="stepTabIndicator" class="step-tab-indicator" aria-hidden="true"></div>
+      </nav>
+
+      <section class="panel" data-step-panel="0" aria-labelledby="step1Title">
+        <div class="panel-head">
+          <div>
+            <h2 id="step1Title" class="panel-title">固定信息</h2>
+            <p class="panel-description">先填写必要信息，未完成前不能进入标签选择。</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">圈名</span>
+            <input id="circleName" data-field="circleName" type="text" placeholder="例如：阿南" autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span class="field-label">年龄</span>
+            <input id="age" data-field="age" type="number" min="18" max="60" placeholder="例如：24" inputmode="numeric">
+          </label>
+
+          <label class="field">
+            <span class="field-label">所在地</span>
+            <input id="location" data-field="location" type="text" placeholder="例如：上海" autocomplete="off">
+          </label>
+
+          <div class="field field-custom-select">
+            <span class="field-label">我的性别 + 属性</span>
+            <select id="selfRole" class="native-select" data-field="selfRole" tabindex="-1" aria-hidden="true">
+              <option value="男z">男z</option>
+              <option value="男b">男b</option>
+              <option value="男双">男双</option>
+              <option value="女z">女z</option>
+              <option value="女b">女b</option>
+              <option value="女双">女双</option>
+            </select>
+            <div class="custom-select" data-custom-select="selfRole">
+              <button type="button" class="custom-select-trigger" data-action="toggle-custom-select" data-select="selfRole" aria-expanded="false" aria-controls="selfRoleMenu">
+                <span class="custom-select-value">男z</span>
+                <span class="custom-select-caret" aria-hidden="true"></span>
+              </button>
+              <div id="selfRoleMenu" class="custom-select-menu" role="listbox" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="field field-custom-select">
+            <span class="field-label">想找的性别 + 属性</span>
+            <select id="targetRole" class="native-select" data-field="targetRole" tabindex="-1" aria-hidden="true">
+              <option value="男z">男z</option>
+              <option value="男b">男b</option>
+              <option value="男双">男双</option>
+              <option value="女z">女z</option>
+              <option value="女b">女b</option>
+              <option value="女双">女双</option>
+            </select>
+            <div class="custom-select" data-custom-select="targetRole">
+              <button type="button" class="custom-select-trigger" data-action="toggle-custom-select" data-select="targetRole" aria-expanded="false" aria-controls="targetRoleMenu">
+                <span class="custom-select-value">女z</span>
+                <span class="custom-select-caret" aria-hidden="true"></span>
+              </button>
+              <div id="targetRoleMenu" class="custom-select-menu" role="listbox" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="field field-custom-select">
+            <span class="field-label">简介长度</span>
+            <select id="lengthLevel" class="native-select" data-field="lengthLevel" tabindex="-1" aria-hidden="true">
+              <option value="short">短</option>
+              <option value="medium">中</option>
+              <option value="long">长</option>
+            </select>
+            <div class="custom-select" data-custom-select="lengthLevel">
+              <button type="button" class="custom-select-trigger" data-action="toggle-custom-select" data-select="lengthLevel" aria-expanded="false" aria-controls="lengthLevelMenu">
+                <span class="custom-select-value">中</span>
+                <span class="custom-select-caret" aria-hidden="true"></span>
+              </button>
+              <div id="lengthLevelMenu" class="custom-select-menu" role="listbox" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="field-label">联系方式</span>
+            <input id="contactInfo" data-field="contactInfo" type="text" placeholder="例如：微信 / QQ / 频道号" autocomplete="off">
+          </label>
+        </div>
+
+        <label class="field field-full">
+          <span class="field-label">补充描述（可选）</span>
+          <textarea id="freeInput" data-field="freeInput" rows="5" placeholder="例如：希望找到聊天舒服、节奏稳定、愿意认真了解彼此的人"></textarea>
+        </label>
+
+        <div class="panel-footer">
+          <ul id="step1Errors" class="validation-list" aria-live="polite"></ul>
+          <div class="panel-actions">
+            <button id="step1NextBtn" type="button" class="btn btn-primary mobile-flow-nav" data-action="next-step">下一步</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" data-step-panel="1" hidden aria-labelledby="step2Title">
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2 id="step2Title" class="panel-title">标签选择</h2>
+            <p class="panel-description">至少选择一个标签后才能生成。系统会自动处理冲突标签。</p>
+          </div>
+          <div class="selection-meta">
+            <span id="roleModeBadge" class="meta-pill">被动模式</span>
+            <span id="selectedCount" class="meta-pill">已选 0 项</span>
+          </div>
+        </div>
+
+        <div id="selectedSummary" class="selected-summary">尚未选择标签。</div>
+        <div id="tagGroups" class="tag-groups" aria-live="polite"></div>
+
+        <div class="panel-footer panel-footer-split">
+          <button type="button" class="btn btn-ghost mobile-flow-nav" data-action="prev-step">上一步</button>
+          <div class="panel-actions">
+            <button id="generateBtn" type="button" class="btn btn-primary" data-action="generate">生成简介</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" data-step-panel="2" hidden aria-label="生成结果">
+        <div id="mobileResultDrawer" class="mobile-result-drawer" aria-label="结果操作" hidden>
+          <button
+            id="mobileResultDrawerToggle"
+            type="button"
+            class="mobile-result-drawer-toggle"
+            data-action="toggle-mobile-result-drawer"
+            aria-label="展开结果工具"
+            aria-controls="mobileResultToolbar"
+            aria-expanded="false"
+            title="展开结果工具"
+          >
+            <svg aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+          </button>
+          <div id="mobileResultToolbar" class="mobile-result-toolbar">
+            <button id="mobileEditBtn" type="button" class="icon-btn" data-action="enter-edit-mode" aria-label="编辑" title="编辑">
+              <svg aria-hidden="true"><use href="#icon-pencil-square"></use></svg>
+            </button>
+            <button id="lengthCycleBtn" type="button" class="icon-btn length-cycle-btn" data-action="cycle-length-level" aria-label="切换简介长度" title="切换简介长度">中</button>
+            <button id="mobileRegenBtn" type="button" class="icon-btn" data-action="regenerate" aria-label="刷新一版" title="刷新一版">
+              <svg aria-hidden="true"><use href="#icon-arrow-clockwise"></use></svg>
+            </button>
+            <button id="mobileResultCopyBtn" type="button" class="icon-btn" data-action="copy-result" aria-label="复制" title="复制">
+              <svg aria-hidden="true"><use href="#icon-clipboard2"></use></svg>
+            </button>
+            <button id="mobileOpenContentBtn" type="button" class="icon-btn" data-action="open-content-page" aria-label="打开内容页" title="打开内容页">
+              <svg aria-hidden="true"><use href="#icon-box-arrow-up-right"></use></svg>
+            </button>
+            <button id="mobileSaveImageBtn" type="button" class="icon-btn" data-action="save-preview-image" aria-label="保存长图" title="保存长图">
+              <svg aria-hidden="true"><use href="#icon-image"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="resultView" class="result-view empty" aria-live="polite">生成后在这里查看结果。</div>
+
+        <div class="panel-footer panel-footer-split">
+          <button type="button" class="btn btn-ghost mobile-flow-nav" data-action="goto-step" data-step="1">返回标签</button>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+  <div id="floatingTagBubble" class="floating-tag-bubble" aria-hidden="true"></div>
+  <div id="mobileInspectorBackdrop" class="mobile-inspector-backdrop" aria-hidden="true" data-action="close-inspector"></div>
+  <aside
+    id="mobileInspectorSheet"
+    class="mobile-inspector-sheet"
+    aria-hidden="true"
+    aria-labelledby="mobileInspectorTitle"
+    aria-modal="true"
+    role="dialog"
+  >
+    <div class="mobile-inspector-head">
+      <div>
+        <strong id="mobileInspectorTitle" class="mobile-inspector-title">句子来源</strong>
+        <p class="mobile-inspector-subtitle">点按结果句子后，在这里查看命中的标签。</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-small" data-action="close-inspector">关闭</button>
+    </div>
+    <div id="mobileInspectorText" class="mobile-inspector-text"></div>
+    <div id="mobileInspectorTags" class="mobile-inspector-tags"></div>
+  </aside>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-house-door" viewBox="0 0 16 16">
+      <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 2 8h1v6.5A1.5 1.5 0 0 0 4.5 16h2A1.5 1.5 0 0 0 8 14.5V11h0v3.5A1.5 1.5 0 0 0 9.5 16h2a1.5 1.5 0 0 0 1.5-1.5V8h1a.5.5 0 0 0 .354-.854z"></path>
+      <path d="M7.293.5a1 1 0 0 1 1.414 0l6 6A1 1 0 0 1 14 8.207V14.5A2.5 2.5 0 0 1 11.5 17h-2A2.5 2.5 0 0 1 7 14.5V12H9v2.5a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5V7H2v7.5a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5V12h2v2.5A2.5 2.5 0 0 1 4.5 17h-2A2.5 2.5 0 0 1 0 14.5V8.207a1 1 0 0 1 .293-.707z"></path>
+    </symbol>
+    <symbol id="icon-check2" viewBox="0 0 16 16">
+      <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"></path>
+    </symbol>
+    <symbol id="icon-arrow-clockwise" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"></path>
+      <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"></path>
+    </symbol>
+    <symbol id="icon-clipboard2" viewBox="0 0 16 16">
+      <path d="M3.5 2a.5.5 0 0 0-.5.5v12a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-12a.5.5 0 0 0-.5-.5H12a.5.5 0 0 1 0-1h.5A1.5 1.5 0 0 1 14 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-12A1.5 1.5 0 0 1 3.5 1H4a.5.5 0 0 1 0 1z"></path>
+      <path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5"></path>
+    </symbol>
+    <symbol id="icon-pencil-square" viewBox="0 0 16 16">
+      <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"></path>
+      <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"></path>
+    </symbol>
+    <symbol id="icon-box-arrow-up-right" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"></path>
+      <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"></path>
+    </symbol>
+    <symbol id="icon-image" viewBox="0 0 16 16">
+      <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"></path>
+      <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z"></path>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"></path>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 1 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"></path>
+    </symbol>
+  </svg>
+
+  <script src="./data/profile_corpus.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
